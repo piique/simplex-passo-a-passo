@@ -8,7 +8,7 @@ O problema é o texto-base da Prova 1 de Otimização de Sistemas (Engenharia de
 Minas, 16/10/2026): uma empresa de computação em nuvem decide quantos lotes de três serviços
 aceitar por dia para maximizar a receita, com dois recursos limitados.
 
-**Abrir o site:** https://piique.github.io/simplex-passo-a-passo/
+**Abrir o site:** https://simplex.pedrovilaca.dev/
 
 ## O que tem aqui
 
