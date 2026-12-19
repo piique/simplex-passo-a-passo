@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplex passo a passo</title>
+<meta name="description" content="Um problema de programação linear resolvido casa por casa: do enunciado à tabela final do simplex, e do primal ao dual, com gráfico.">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="site">
+  <a class="marca" href="index.html">Simplex passo a passo</a>
+  <nav aria-label="Páginas"><a href="index.html" aria-current="page">Início</a><a href="simplex.html">1 · Simplex</a><a href="dual.html">2 · Dual</a></nav>
+</header>
+
+<main class="capa">
+  <section class="heroi">
+    <div class="olho">Otimização de Sistemas · Programação linear</div>
+    <h1>Simplex passo a passo</h1>
+    <p>Um problema de prova resolvido casa por casa, do enunciado até a resposta. Cada tela faz uma coisa só: mostra onde olhar na tabela, qual conta fazer e o que escrever.</p>
+    <a class="botao" href="simplex.html">Começar pelo simplex</a><a class="botao claro" href="dual.html">Ir para o dual</a>
+  </section>
+
+  <section>
+    <h2>O problema</h2>
+    <div class="cartao">
+      <h2>Texto-base da prova</h2>
+      <div id="enunciado"></div>
+    </div>
+    <div class="cartao">
+      <h2>Os mesmos dados em tabela</h2>
+      <div id="dados"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>As duas apresentações</h2>
+    <div class="cartoes">
+      <div class="cartao">
+        <div class="olho">Apresentação 1</div>
+        <h3>O método simplex</h3>
+        <p>Do texto da prova à solução ótima: como tirar os números do enunciado, escrever o modelo, montar a tabela inicial e fazer cada iteração.</p>
+        <ol id="caps-simplex"></ol>
+        <p class="telas" id="telas-simplex"></p>
+        <a class="botao" href="simplex.html">Abrir</a>
+      </div>
+      <div class="cartao">
+        <div class="olho">Apresentação 2</div>
+        <h3>O problema dual</h3>
+        <p>O que é o dual e por que ele existe, como montar a partir da mesma tabela, o que significa cada parte e como resolver pelo gráfico.</p>
+        <ol id="caps-dual"></ol>
+        <p class="telas" id="telas-dual"></p>
+        <a class="botao" href="dual.html">Abrir</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>As questões da prova e onde cada uma aparece</h2>
+    <div class="cartao">
+      <div class="rolagem">
+        <table class="compara">
+          <thead><tr><th>Questão</th><th>O que pede</th><th>Onde está</th></tr></thead>
+          <tbody>
+            <tr><td>1a</td><td>Variáveis de decisão e forma algébrica</td><td><a href="simplex.html#c3">Simplex, capítulo 3</a></td></tr>
+            <tr><td>1b</td><td>Forma matricial canônica, forma padrão e matriz aumentada</td><td><a href="simplex.html#c4">Simplex, capítulo 4</a></td></tr>
+            <tr><td>2a</td><td>Problema dual nas formas algébrica e matricial</td><td><a href="dual.html#c2">Dual, capítulo 2</a></td></tr>
+            <tr><td>2b</td><td>Interpretação das variáveis e das restrições do dual</td><td><a href="dual.html#c3">Dual, capítulo 3</a></td></tr>
+            <tr><td>3a</td><td>Tabela inicial, base inicial e solução básica viável</td><td><a href="simplex.html#c5">Simplex, capítulo 5</a></td></tr>
+            <tr><td>3b</td><td>Iterações: quem entra, quem sai e o pivô</td><td><a href="simplex.html#c6">Simplex, capítulos 6 a 8</a></td></tr>
+            <tr><td>3c e 3d</td><td>Solução ótima, dual na tabela final e Z* = W*</td><td><a href="simplex.html#c9">Simplex, capítulo 9</a></td></tr>
+            <tr><td>4a</td><td>Gráfico das restrições do dual e região viável</td><td><a href="dual.html#c4">Dual, capítulo 4</a></td></tr>
+            <tr><td>4b</td><td>Vértices da região viável e W em cada um</td><td><a href="dual.html#c5">Dual, capítulo 5</a></td></tr>
+            <tr><td>4c</td><td>Função objetivo no gráfico e comparação com Z*</td><td><a href="dual.html#c6">Dual, capítulo 6</a></td></tr>
+            <tr><td>5</td><td>Soluções básicas do problema na forma padrão</td><td>Ainda não tem apresentação</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A receita em uma página</h2>
+    <div class="receita">
+      <div class="cartao">
+        <h2>Simplex: cada iteração</h2>
+        <ol>
+          <li><b>Entra</b> o número mais negativo da linha Z.</li>
+          <li><b>Sai</b> o menor resultado de b ÷ coluna que entra.</li>
+          <li><b>Pivô</b> é o cruzamento. A linha dele é dividida pelo pivô e ganha o nome de quem entrou.</li>
+          <li><b>Outras linhas:</b> antigo − multiplicador × linha do pivô nova. O multiplicador é o número da linha na coluna do pivô.</li>
+        </ol>
+        <p><b>Conferir:</b> a coluna de quem entrou fica com 1 no pivô e 0 no resto, o Z aumenta e nenhum b fica negativo.</p>
+        <p><b>Parar:</b> quando não houver negativo na linha Z. A resposta está na coluna b.</p>
+      </div>
+      <div class="cartao">
+        <h2>Dual: a montagem</h2>
+        <ul>
+          <li>Uma variável y para cada <b>recurso</b>.</li>
+          <li>O disponível vai para o objetivo, que vira <b>min</b>.</li>
+          <li>Cada <b>serviço</b> vira uma restrição <b>≥</b>, com a receita do lado direito.</li>
+          <li>A tabela de dados se lê em <b>colunas</b>.</li>
+        </ul>
+        <p><b>Leitura:</b> os y são preços dos recursos. No ótimo, Z* = W*.</p>
+        <p><b>Na tabela final do simplex:</b> os y estão na linha Z, embaixo das folgas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Como usar</h2>
+    <div class="cartao">
+      <ul>
+        <li><b>Avançar e voltar:</b> botões <b>Próximo</b> e <b>Anterior</b>, ou as teclas <kbd>→</kbd> e <kbd>←</kbd>. No celular, também dá para arrastar o quadro para o lado.</li>
+        <li><b>Passar sozinho:</b> avança uma tela a cada poucos segundos, bom para projetar em aula.</li>
+        <li><b>Capítulos:</b> a faixa no alto de cada apresentação pula direto para um assunto.</li>
+        <li><b>Frações ou decimais:</b> na apresentação do simplex, um botão troca 2/3 por 0,6667, para acompanhar com a calculadora.</li>
+        <li><b>Link para uma tela:</b> o endereço muda a cada tela. Copie para mandar alguém direto para aquele ponto, por exemplo <code>simplex.html#42</code>.</li>
+        <li><b>Sem internet:</b> baixe o projeto e abra o arquivo <code>index.html</code>. Não precisa instalar nada.</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="rodape">O texto-base e as questões são da Prova 1 da disciplina Otimização de Sistemas (Engenharia de Computação, PUC Minas), aplicada em 16/10/2026. Este material foi feito por um aluno da disciplina, para ajudar os próximos alunos.</p>
+</main>
+
+<script src="js/base.js"></script>
+<script src="js/simplex.js"></script>
+<script src="js/dual.js"></script>
+<script>
+  document.getElementById('enunciado').innerHTML = SX.enunciado();
+  document.getElementById('dados').innerHTML = SX.tabelaDados();
+  [['simplex', montaSimplex()], ['dual', montaDual()]].forEach(([pag, r]) => {
+    document.getElementById('caps-' + pag).innerHTML = r.capitulos.map((c, i) => `<li><a href="${pag}.html#c${i + 1}">${c.nome}</a></li>`).join('');
+    document.getElementById('telas-' + pag).textContent = r.passos.length + ' telas';
+  });
+</script>
+</body>
+</html>

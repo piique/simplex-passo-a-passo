@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O problema dual passo a passo: da ideia ao gráfico</title>
+<meta name="description" content="O que é o problema dual, como montar a partir do primal, como interpretar e como resolver pelo gráfico.">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="ap">
+<header class="site">
+  <a class="marca" href="index.html">Simplex passo a passo</a>
+  <nav aria-label="Páginas"><a href="index.html">Início</a><a href="simplex.html">1 · Simplex</a><a href="dual.html" aria-current="page">2 · Dual</a></nav>
+</header>
+<nav class="capitulos" id="capitulos" aria-label="Capítulos"></nav>
+<div class="cabeca"><span id="cap"></span><h1 id="titulo"></h1></div>
+<main class="ap">
+  <section id="palco" aria-label="Quadro"></section>
+  <aside>
+    <div class="cartao"><h2>O que está acontecendo</h2><div id="texto" aria-live="polite"></div></div>
+    <div class="cartao" id="bloco-conta"><h2>A conta</h2><div id="conta"></div></div>
+  </aside>
+</main>
+<footer class="controles">
+  <button id="prev">← Anterior</button>
+  <button id="next" class="principal">Próximo →</button>
+  <button id="play">▶ Passar sozinho</button>
+  <div id="barra"><div></div></div>
+  <span id="pos"></span>
+  <span class="dica">teclado: ← →</span>
+</footer>
+<noscript><p style="padding:20px">Esta página precisa de JavaScript para mostrar a apresentação.</p></noscript>
+<script src="js/base.js"></script>
+<script src="js/apresentacao.js"></script>
+<script src="js/dual.js"></script>
+<script>Apresentacao(montaDual, {});</script>
+</body>
+</html>
