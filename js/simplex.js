@@ -346,7 +346,8 @@ window.montaSimplex = function () {
       <ul><li>y<sub>1</sub> = número embaixo de s<sub>1</sub> = <b>${y1.str()}</b></li><li>y<sub>2</sub> = número embaixo de s<sub>2</sub> = <b>${y2.str()}</b></li></ul>
       <p class="formula">W = ${P.b[0]}×${y1.str()} + ${P.b[1]}×${y2.str()} = ${w1.str()} + ${w2.str()} = ${W.str()}</p>
       <p class="concl">W* = Z* = ${W.fr()}. Bateu, então a conta está certa.</p>
-      <p>O que é o dual, de onde vêm y<sub>1</sub> e y<sub>2</sub> e por que os dois valores batem: <a href="dual.html">veja a apresentação do dual</a>.</p>` });
+      <p>O que é o dual, de onde vêm y<sub>1</sub> e y<sub>2</sub> e por que os dois valores batem é o assunto da próxima apresentação.</p>
+      <p><a class="botao" href="dual.html">Continuar para o dual →</a></p>` });
 
   return { passos, capitulos };
 };

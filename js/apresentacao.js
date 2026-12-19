@@ -6,7 +6,11 @@
    monta() devolve { passos, capitulos }.
    Cada passo: { cap, titulo, palco (HTML), texto (HTML), conta (lista de linhas HTML, opcional),
                  apoio (texto, opcional), depois(palco) (opcional, devolve uma função de limpeza) }.
-   Cada capítulo: { nome, inicio }. */
+   Cada capítulo: { nome, inicio }.
+
+   opcoes.formato: liga o botão que troca frações por decimais.
+   opcoes.seguinte: { rotulo, href }. Na última tela, o botão "Próximo" passa a mostrar esse
+   rótulo e leva para essa página, para a apresentação não terminar em um beco sem saída. */
 function Apresentacao(monta, opcoes) {
   'use strict';
   opcoes = opcoes || {};
@@ -41,7 +45,9 @@ function Apresentacao(monta, opcoes) {
     $('pos').textContent = `${atual + 1} de ${passos.length}`;
     $('barra').firstElementChild.style.width = ((atual + 1) / passos.length * 100) + '%';
     $('prev').disabled = atual === 0;
-    $('next').disabled = atual === passos.length - 1;
+    const fim = noFim();
+    $('next').disabled = fim && !opcoes.seguinte;
+    $('next').textContent = fim && opcoes.seguinte ? opcoes.seguinte.rotulo : 'Próximo →';
     [...$('capitulos').children].forEach((b, i) => {
       const ativo = capitulos[i].nome === s.cap;
       b.classList.toggle('ativo', ativo);
@@ -49,7 +55,15 @@ function Apresentacao(monta, opcoes) {
     });
     history.replaceState(null, '', '#' + (atual + 1));
     if (s.depois) limpa = s.depois($('palco')) || null;
-    if (atual === passos.length - 1) para();
+    if (noFim()) para();
+  }
+
+  function noFim() { return atual === passos.length - 1; }
+  // avança uma tela; na última, segue para a próxima página (se houver)
+  function avanca() {
+    para();
+    if (noFim() && opcoes.seguinte) { location.href = opcoes.seguinte.href; return; }
+    mostra(atual + 1);
   }
 
   function para() { clearInterval(relogio); relogio = null; $('play').textContent = '▶ Passar sozinho'; }
@@ -67,7 +81,7 @@ function Apresentacao(monta, opcoes) {
 
   carrega();
   $('prev').onclick = () => { para(); mostra(atual - 1); };
-  $('next').onclick = () => { para(); mostra(atual + 1); };
+  $('next').onclick = avanca;
   $('play').onclick = toca;
 
   if (opcoes.formato && $('formato')) {
@@ -86,7 +100,11 @@ function Apresentacao(monta, opcoes) {
 
   document.addEventListener('keydown', e => {
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); para(); mostra(atual + 1); }
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) {
+      e.preventDefault();
+      if (e.repeat && noFim()) return;   // tecla segurada não troca de página sem querer
+      avanca();
+    }
     if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); para(); mostra(atual - 1); }
     if (e.key === 'Home') { para(); mostra(0); }
     if (e.key === 'End') { para(); mostra(passos.length - 1); }
@@ -104,7 +122,7 @@ function Apresentacao(monta, opcoes) {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
     x0 = null;
-    if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) { para(); mostra(atual + (dx < 0 ? 1 : -1)); }
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) { if (dx < 0) avanca(); else { para(); mostra(atual - 1); } }
   }, { passive: true });
 
   window.addEventListener('hashchange', () => { const k = doEndereco(); if (k !== atual) mostra(k); });

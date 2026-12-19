@@ -346,7 +346,7 @@ window.montaDual = function () {
   passos.push({ cap: c, titulo: 'Resumo do dual', palco: cartao('Dois problemas, a mesma tabela', `<div class="lado"><div><div class="rotulo">Primal: quantidades</div>${modelo(PRIMAL)}</div><div><div class="rotulo">Dual: preços</div>${modelo(DUAL.slice(4))}</div></div>`),
     texto: `<p class="concl">Disponível vai para o objetivo, receita vai para o lado direito, e a tabela se lê em colunas.</p>
       <ul><li>max vira min, e ≤ vira ≥.</li><li>Cada restrição do primal vira uma variável do dual.</li><li>Os y são preços dos recursos; cada restrição do dual fala de um serviço.</li><li>No ótimo, Z* = W*.</li><li>O dual de um problema com 2 restrições tem 2 variáveis e pode ser resolvido no gráfico.</li></ul>
-      <p><a href="simplex.html">Ver a apresentação do simplex</a> · <a href="index.html">Voltar ao início</a></p>` });
+      <p><a class="botao" href="index.html">Voltar ao início</a><a class="botao claro" href="simplex.html">Ver o simplex</a></p>` });
 
   return { passos, capitulos };
 };

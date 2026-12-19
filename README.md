@@ -23,6 +23,8 @@ A apresentação do simplex cobre as questões 1 e 3 da prova. A do dual cobre a
 - **Próximo** e **Anterior**, ou as teclas `→` e `←`. No celular, dá para arrastar o quadro.
 - **Passar sozinho** avança uma tela a cada poucos segundos, bom para projetar em aula.
 - A faixa de **capítulos** no alto pula direto para um assunto.
+- Na última tela do simplex, o botão **Próximo** vira **Continuar: o dual** e leva para a
+  segunda apresentação. Na última tela do dual, ele volta ao início.
 - Na apresentação do simplex, um botão troca **frações por decimais** (2/3 vira 0,6667), para
   acompanhar com a calculadora.
 - O endereço muda a cada tela. `simplex.html#42` abre na tela 42 e `dual.html#c4` abre no
