@@ -216,6 +216,7 @@ table.dados .y { color: var(--fator-b); font-weight: 700; margin-left: 6px; whit
 .receita ol, .receita ul { margin: 0; padding-left: 20px; } .receita li { margin-bottom: 5px; }
 .capa kbd { font-family: var(--mono); font-size: 13px; background: #fff; border: 1px solid #b6bec7; border-bottom-width: 2px;
             border-radius: 4px; padding: 1px 6px; }
+.rodape.semlinha { border-top: 0; margin-top: 6px; padding-top: 0; }
 .rodape { color: var(--suave); font-size: 14px; border-top: 1px solid var(--linha); margin-top: 40px; padding-top: 16px; }
 
 /* no celular o desenho encolhe, então as letras do gráfico crescem para continuar legíveis */

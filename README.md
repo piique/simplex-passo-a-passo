@@ -8,6 +8,8 @@ O problema é o texto-base da Prova 1 de Otimização de Sistemas (Engenharia de
 Minas, 16/10/2026): uma empresa de computação em nuvem decide quantos lotes de três serviços
 aceitar por dia para maximizar a receita, com dois recursos limitados.
 
+**Abrir o site:** https://piique.github.io/simplex-passo-a-passo/
+
 ## O que tem aqui
 
 | Página | Conteúdo |
@@ -59,6 +61,31 @@ As iterações do simplex são calculadas a partir desses números, com fraçõe
 se refazem sozinhas quando `P` muda. Já os textos dos primeiros capítulos (enunciado e modelo)
 e toda a apresentação do dual, incluindo as posições do gráfico, foram escritos para este
 problema e precisam ser reescritos à mão.
+
+## Como contribuir
+
+Correções e melhorias são bem-vindas. Abra uma *issue* descrevendo o problema ou a ideia, ou
+envie um *pull request*.
+
+Algumas coisas que ainda faltam:
+
+- uma apresentação para a questão 5 da prova (soluções básicas da forma padrão);
+- outros problemas resolvidos do mesmo jeito.
+
+## Licença
+
+Pode usar, adaptar e redistribuir à vontade, inclusive em aula, desde que cite a fonte.
+
+- **Código** (HTML, CSS e JavaScript): licença [MIT](LICENSE).
+- **Textos e explicações**: licença
+  [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br).
+
+Como citar:
+
+> Simplex passo a passo, de Pedro Vilaça. https://github.com/piique/simplex-passo-a-passo
+
+O texto-base e o enunciado das questões vêm da prova da disciplina e não são cobertos por essas
+licenças. Eles estão reproduzidos aqui com finalidade didática.
 
 ## Origem
 
